@@ -2,8 +2,8 @@ package com.sravanth.service.impl;
 
 import org.springframework.stereotype.Service;
 
-import com.sravanth.config.MailClient;
 import com.sravanth.dto.MailDTO;
+import com.sravanth.producers.MailProducer;
 import com.sravanth.service.MailService;
 
 import lombok.RequiredArgsConstructor;
@@ -13,11 +13,11 @@ import lombok.RequiredArgsConstructor;
 @Service
 public class MailServiceImpl implements MailService {
 
-	private final MailClient mailClient;
+	private final MailProducer mailProducer;
 
 	@Override
 	public String sendEmail(MailDTO mailDTO) {
-		return mailClient.sendEmail(mailDTO);
+		return mailProducer.publishEvent(mailDTO);
 	}
 
 }
